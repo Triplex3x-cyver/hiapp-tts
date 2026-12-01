@@ -1,0 +1,73 @@
+# Git
+.git-credentials
+.gitconfig
+
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+eggs/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.env
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+.bash_history
+.bashrc
+.pypirc
+
+# Backups
+*.bak
+
+# Logs
+*.log
+
+# Configuración local del usuario
+hiapp.conf
+.hiapp/
+
+# Python otros
+.Python
+develop-eggs/
+/downloads/
+/lib/
+/lib64/
+/parts/
+/sdist/
+/var/
+/wheels/
+/share/python-wheels/
+.installed.cfg
+
+# Datos locales del proyecto (juegos de prueba)
+*.iso
+*.cso
+tree.txt
+test.py
+src/hiapp/test.py

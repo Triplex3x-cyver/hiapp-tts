@@ -1,0 +1,2 @@
+recursive-include src/hiapp_tts/bin *
+recursive-include src/hiapp_tts/data *

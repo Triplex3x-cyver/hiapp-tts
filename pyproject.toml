@@ -1,0 +1,105 @@
+# Backend de compilación
+[build-system]
+requires = ["setuptools >= 80.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+
+# Metadatos
+[project]
+name = "hiapp-tts"
+dynamic = ["version"]
+description = "Motor de texto a voz para Hiapp usando Piper."
+readme = "README_PYPI.md"
+
+# Créditos
+authors = [
+  {name = "Dixan Pupo Morales", email = "triplex3x.cyver@gmail.com"}
+]
+maintainers = [
+  {name = "Dixan Pupo Morales", email = "triplex3x.cyver@gmail.com"}
+]
+
+# Legal
+license="Apache-2.0"
+license-files = ["LICENSE"]
+
+# Buscador de PyPI
+keywords = [
+  "PPSSPP", "vosk-termux",
+  "speech recognition", "home automation", "ai",
+  #"reconocimiento de voz", "ia"
+]
+
+# 3 - Alpha | 4 - Beta | 5 - Production/Stable
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: End Users/Desktop",
+
+  "Topic :: Home Automation",
+  "Topic :: Games/Entertainment",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.14",
+
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: Android",
+]
+
+# Sistema
+requires-python = ">=3.10"
+dependencies = [
+  "requests",
+  "sounddevice",
+]
+
+
+# Dependencias opcionales
+[project.optional-dependencies]
+termux = []
+desktop = []
+
+
+# Configuración de setuptools
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Para incluir archivos no .py
+[tool.setuptools.package-data]
+hiapp_tts = [
+  "bin/*",
+  "data/espeak-ng-data/*"
+]
+
+[tool.setuptools.dynamic.version]
+file = "version.txt"
+# o attr = "my_package.__version__"}
+
+
+[project.urls]
+Homepage = "http://hiapp.mywebcommunity.org/"
+#Documentation = "https://"
+Repository = "https://github.com/Triplex3x-cyver/hiapp-tts"
+Issues = "https://github.com/Triplex3x-cyver/hiapp-tts/issues"
+# o "Bug Tracker" = "https://github.com/Triplex3x-cyver/hiapp/issues"
+Changelog = "https://github.com/Triplex3x-cyver/hiapp-tts/blob/main/docs/CHANGELOG.md"
+#DOWNLOAD = "https://github.com/Triplex3x-cyver/hiapp/releases"
+
+
+# Scripts ejecutables (instalar un comando)
+# Auto abrir terminal
+[project.scripts]
+hiapp-tts = "hiapp_tts.cli:main"
+
+# Sin auto abrir terminal, solo es relevante en Windows.
+# solo interfaz gráfica de la aplicación
+#[project.gui-scripts] FUTURO
+
+# Complementos avanzados
+# discovered_plugins = importlib.metadata.entry_points(group="")
+#[project.entry-points.""] ESTUDIAR
